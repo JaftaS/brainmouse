@@ -77,7 +77,7 @@ struct HoldButton: UIViewRepresentable {
         button.backgroundColor = UIColor(red: 0.17, green: 0.23, blue: 0.17, alpha: 1)
         button.tintColor = UIColor(red: 0.76, green: 0.97, blue: 0.42, alpha: 1); button.layer.cornerRadius = 10
         button.addTarget(context.coordinator, action: #selector(Coordinator.press), for: .touchDown)
-        button.addTarget(context.coordinator, action: #selector(Coordinator.release), for: [.touchUpInside, .touchUpOutside, .touchCancel])
+        button.addTarget(context.coordinator, action: #selector(Coordinator.liftFinger), for: [.touchUpInside, .touchUpOutside, .touchCancel])
         return button
     }
     func updateUIView(_ view: UIButton, context: Context) { context.coordinator.down = down; context.coordinator.up = up }
@@ -85,6 +85,6 @@ struct HoldButton: UIViewRepresentable {
         var down: () -> Void, up: () -> Void
         init(down: @escaping () -> Void, up: @escaping () -> Void) { self.down = down; self.up = up }
         @objc func press() { down() }
-        @objc func release() { up() }
+        @objc func liftFinger() { up() }
     }
 }

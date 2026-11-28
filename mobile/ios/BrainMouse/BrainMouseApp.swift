@@ -13,8 +13,11 @@ struct MouseScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var speed = 1.5
     @State private var rotation = 0
-    @State private var flipX = false, flipY = false, clutch = false
-    @State private var smoothX = 0.0, smoothY = 0.0
+    @State private var flipX = false
+    @State private var flipY = false
+    @State private var clutch = false
+    @State private var smoothX = 0.0
+    @State private var smoothY = 0.0
     private let lime = Color(red: 0.76, green: 0.97, blue: 0.42)
     var body: some View {
         ScrollView {
