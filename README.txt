@@ -15,8 +15,9 @@ The receiver dashboard now has Scan / Connect / Disconnect iPhone controls.
 Both native apps include touchpads, buttons, scrolling, dragging, direct
 camera surface tracking, torch controls, and camera-axis calibration.
 See mobile/BLUETOOTH-SETUP.txt for pairing and build instructions.
-Native camera mode needs no browser certificate. Real phone testing and
-iOS SDK compilation/signing are still outstanding.
+Native camera mode needs no browser certificate. The iOS simulator build
+and unit tests pass in GitHub Actions. Real phone testing and iOS device
+signing/installation are still outstanding.
 
 START HERE FOR WI-FI (WINDOWS 10/11, 64-BIT)
 

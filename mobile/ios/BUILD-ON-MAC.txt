@@ -1,7 +1,8 @@
 BRAINMOUSE iPHONE APP (iOS 16+)
 
 This is native Swift/SwiftUI source and an Xcode project, not an installable IPA.
-It has not been compiled with an iOS SDK in this Windows environment.
+The iOS simulator app build and unit tests pass in GitHub Actions on a Mac.
+Building/signing for your own physical iPhone still requires your signing team.
 
 1. On a Mac, open BrainMouse.xcodeproj with Xcode.
 2. Choose the BrainMouse target, Signing & Capabilities, and your signing team.

@@ -22,6 +22,9 @@ PASSED
   rendered layout, and no observed console errors/warnings.
 - iPhone: 7 Swift files parsed without syntax errors. Xcode app/unit-test
   targets, Info.plist privacy keys, and shared scheme parsed and verified.
+- GitHub Actions: receiver/optical checks, Android APK/lint, and the iPhone
+  simulator app build plus XCTest all passed on the published project.
+  Run: https://github.com/JaftaS/brainmouse/actions/runs/46136566423
 - Standalone Windows EXE: served packaged assets/APK/QR, completed an actual
   BLE scan, verified local HTTPS against its CA, paired over HTTPS, and
   received four authenticated WSS events in dry-run mode.
@@ -33,8 +36,8 @@ IMPORTANT LIMITS
 - No Android/iPhone app has been executed on a physical phone here.
 - Bluetooth pairing, connection recovery, native touch interaction, camera
   accuracy/focus/torch, and host-specific HID compatibility need device tests.
-- iPhone source has NOT been compiled or type-checked with an iOS SDK.
-  Syntax/project checks are not equivalent to a successful Xcode build.
+- The iPhone app builds and its unit tests pass on a GitHub-hosted Mac.
+  Signed iPhone device builds and installation remain unverified.
 - No signed IPA, TestFlight build, or App Store/Play Store publication exists.
 - The APK uses a development/debug signature; the Windows EXE is not
   code-signed. This is a prototype package, not a commercial release.

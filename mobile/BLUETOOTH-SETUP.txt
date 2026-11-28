@@ -82,14 +82,15 @@ Held buttons expire after two seconds without input. Full button snapshots
 help repair missed release events. BLE rejects malformed, duplicate, stale,
 or excessive packets; only one Wi-Fi/iPhone controller is accepted at a time.
 
-Verified here: Android APK compile/signature and lint (no errors), Java and
+Verified: Android APK compile/signature and lint (no errors), Java and
 JavaScript optical algorithms, Python protocol/transport tests using a fake
-BLE peer, actual Windows BLE scan, receiver browser controls, Swift syntax,
-Xcode project structure, and standalone Windows packaging.
+BLE peer, actual Windows BLE scan, receiver browser controls, and standalone
+Windows packaging. GitHub Actions additionally verifies the iPhone simulator
+app build and unit tests on a Mac, along with receiver and Android checks.
 
 Not verified here: native app execution on phones, real Bluetooth pairing,
-phone camera accuracy/torch, iOS SDK compilation, iOS signing/installation.
-Do not treat syntax checks as an iOS build or the fake BLE peer as a radio test.
+phone camera accuracy/torch, and physical iOS signing/installation.
+Do not treat simulator checks or the fake BLE peer as a physical radio test.
 
 SOURCE DOCUMENTATION
 
