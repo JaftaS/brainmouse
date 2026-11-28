@@ -3,6 +3,13 @@ name: Verify BrainMouse
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - README.txt
+      - TEST-REPORT.txt
+      - THIRD_PARTY_LICENSES.txt
+      - 'mobile/**/*.txt'
+      - LICENSE
   pull_request:
   workflow_dispatch:
 
