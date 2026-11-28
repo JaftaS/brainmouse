@@ -2,11 +2,13 @@
 
 **Turn any phone into a mouse.**
 
+[![Verify BrainMouse](https://github.com/JaftaS/brainmouse/actions/workflows/ci.yml/badge.svg)](https://github.com/JaftaS/brainmouse/actions/workflows/ci.yml)
+
 BrainMouse is an open-source phone mouse project with a Wi-Fi browser touchpad, a native Android Bluetooth HID app, and a native iPhone Bluetooth app with a Windows receiver. Use your finger on the phone screen, or try moving the whole phone above a surface with camera tracking.
 
 **Prototype v0.2.0:** Android test APK and Windows receiver builds are available. The iPhone implementation is supplied as an Xcode project. Physical-phone Bluetooth pairing, camera accuracy, and host compatibility still need device testing. The tagline describes the project's goal; the current supported paths are listed below.
 
-[Download the prototype](https://github.com/JaftaS/brainmouse/releases/latest) · [Bluetooth setup](mobile/BLUETOOTH-SETUP.txt) · [Verification report](TEST-REPORT.txt) · [Contribute](CONTRIBUTING.md)
+[Download the prototype](https://github.com/JaftaS/brainmouse/releases/tag/v0.2.0) · [Bluetooth setup](mobile/BLUETOOTH-SETUP.txt) · [Verification report](TEST-REPORT.txt) · [Contribute](CONTRIBUTING.md)
 
 ## Connection options
 
@@ -32,7 +34,7 @@ The tracking “brain” uses computer-vision block matching and filtering. No t
 
 ## Quick start: Wi-Fi
 
-1. Download and extract the [prototype release](https://github.com/JaftaS/brainmouse/releases/latest).
+1. Download and extract the [prototype release](https://github.com/JaftaS/brainmouse/releases/tag/v0.2.0).
 2. On Windows, run `BrainMouse.exe` and keep its console open.
 3. Connect the phone and computer to the same Wi-Fi or hotspot.
 4. Scan the dashboard QR code or open the displayed phone address.

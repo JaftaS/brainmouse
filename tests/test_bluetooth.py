@@ -68,7 +68,7 @@ class BLETransportTests(unittest.IsolatedAsyncioTestCase):
         await self.ble.scan()
         with self.assertRaises(ValueError):await self.ble.connect('phone','000000')
         self.assertFalse(self.ble.connected);self.assertIsNone(self.ble.client);self.assertFalse(self.ble.busy)
-        self.ble.scan_time=0
+        self.ble.scan_time=time.monotonic()-121
         with self.assertRaises(ValueError):await self.ble.connect('phone','123456')
     async def test_pause_malformed_and_lost_connection(self):
         await self.connect();client=self.ble.client
