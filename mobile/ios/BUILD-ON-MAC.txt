@@ -1,0 +1,30 @@
+BRAINMOUSE iPHONE APP (iOS 16+)
+
+This is native Swift/SwiftUI source and an Xcode project, not an installable IPA.
+It has not been compiled with an iOS SDK in this Windows environment.
+
+1. On a Mac, open BrainMouse.xcodeproj with Xcode.
+2. Choose the BrainMouse target, Signing & Capabilities, and your signing team.
+3. Use a unique bundle identifier if dev.brainmouse.ios is unavailable to you.
+4. Connect an iPhone, select it as the destination, and click Run.
+5. Complete any Developer Mode/trust/signing steps on your own devices.
+
+To compile and run the included simulator tests on a Mac:
+  bash build-and-test.sh
+
+Simulator tests cover packet encoding and optical math. Bluetooth peripheral
+advertising, encrypted pairing, touch interaction, camera focus, and torch
+must be tested on a real iPhone.
+
+For actual use, run the updated Windows BrainMouse.exe receiver. On the
+iPhone tap Enable Bluetooth. On the Windows dashboard, Scan for iPhone,
+choose the phone, enter the code displayed on the iPhone, and Connect.
+Approve OS Bluetooth pairing on both devices. Keep the iPhone app open.
+
+The app uses an encrypted custom BLE service, not HID mouse emulation.
+Camera tracking uses AVFoundation locally; it does not need the Wi-Fi app's
+HTTPS certificate. Hold the phone above a textured surface and hold the
+Hold to move button. Use the axis calibration controls for direction.
+
+Xcode requires your own Apple signing assets to install on a device:
+https://help.apple.com/xcode/mac/current/en.lproj/dev5a825a1ca.html

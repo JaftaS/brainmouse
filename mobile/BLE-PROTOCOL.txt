@@ -1,0 +1,49 @@
+BRAINMOUSE CUSTOM BLE PROTOCOL v1 (iPhone to Windows)
+
+Service: 9e2a0001-3c1a-4b2a-a0e5-8c3107b31f10
+Events:  9e2a0002-3c1a-4b2a-a0e5-8c3107b31f10 (encrypted notifications)
+Auth:    9e2a0003-3c1a-4b2a-a0e5-8c3107b31f10 (encrypted write with response)
+
+1. Windows scans for the service. The user selects the advertised phone.
+2. Bleak pairs with the phone via Windows, requiring normal user OS approval.
+3. Windows writes the six ASCII digits shown by the iPhone to Auth, with
+   response=True. ATT success means the central was authorized. Other writes
+   are rejected. No event subscription is started after a failed write.
+4. Windows subscribes to Events. iPhone sends only to that authorized central.
+5. Every notification is exactly 10 bytes (fits minimum ATT notification size):
+
+Offset  Length  Encoding     Meaning
+0       1       uint8        Version = 1
+1       1       uint8        Kind: 1 motion, 2 buttons, 3 scroll, 4 release, 5 heartbeat
+2       2       uint16 LE    Sequence, wrapping at 65536
+4       2       int16 LE     Relative X (zero for non-motion events)
+6       2       int16 LE     Relative Y, or vertical wheel units for scroll
+8       1       uint8        Full button state: bit 0 left, bit 1 right
+9       1       uint8        Reserved = 0
+
+Sequence advances on every enqueued packet. Gaps are allowed; duplicates and
+backward sequence deltas >= 32768 are rejected. Malformed packets do not
+advance sequence state. Paused input still advances valid sequence state.
+Motion clamps to +/-160 per axis; wheel to +/-360 Windows wheel units.
+Kind 2/4/5 requires X=Y=0; kind 3 requires X=0; release requires buttons=0.
+
+Full button states repair missed transitions. Heartbeats only release absent
+buttons; they never initiate a press. Heartbeats are sent once per second.
+The receiver disconnects after 5 seconds without valid BLE packets. Both
+apps and the receiver release a held button after 2 seconds without input.
+The receiver limits traffic to 240 notifications per one-second window.
+
+iPhone bounds its pending queue to 32 packets, discards stale motion older
+than 150ms, and replaces critically stale input with an all-buttons release.
+When Core Bluetooth reports queue-full, it retries on the ready callback.
+No frames, photos, audio, passwords, or general keyboard/command payloads
+are transported. Authorization is session-only and not saved on disk.
+
+Golden vector shared by Swift XCTest and Python tests:
+motion, seq=65535, X=-3, Y=258, left down
+01 01 FF FF FD FF 02 01 01 00
+
+Android uses standard HID and does not use this custom protocol.
+Its report descriptor has report ID 1 with 2 button bits, 6 padding bits,
+signed 8-bit relative X/Y/wheel. Report protocol carries 4 bytes; boot mode
+carries 3 bytes (buttons/X/Y) with report ID 0.

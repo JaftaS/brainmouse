@@ -1,0 +1,105 @@
+BRAINMOUSE 0.2 — NATIVE BLUETOOTH APPS
+====================================
+
+ANDROID (Android 9+, manufacturer must support Bluetooth HID Device)
+
+Install BrainMouse-Android.apk on your phone. This is a debug-signed test APK,
+not a Play Store release. Open it and grant Nearby devices access.
+
+1. Turn on Bluetooth. Tap Pair with computer in the app.
+2. From the computer's Bluetooth settings, add the phone and approve pairing
+   on both devices. Keep BrainMouse open again after the pairing prompt.
+3. Refresh computers in BrainMouse, choose the paired computer, and connect.
+4. Slide one finger to point, tap to click, use two fingers to scroll or
+   right-tap, and use the visible left/right/hold-drag controls.
+
+The phone sends standard Bluetooth HID mouse reports directly. Windows does
+not need BrainMouse.exe for Android HID. Other HID-capable computer hosts
+may work, but have not been tested. The Windows dashboard Pause button
+cannot pause an independent Android HID connection; stop it from the phone.
+
+If the host paired before BrainMouse registered its mouse service, remove
+the old pairing and pair again with BrainMouse in the foreground.
+Some phones disable the HID Device profile in their firmware. The app reports
+registration failures. Android's API requires this app to stay foreground.
+
+Build source: mobile/android. Open it in Android Studio, or use JDK 17,
+Android SDK 35 / build tools 35.0.0, then run gradlew.bat assembleDebug.
+The wrapper pins Gradle 8.11.1 and AGP 8.9.2.
+Compiled APK: app/build/outputs/apk/debug/app-debug.apk.
+For the dependency-free optical test, compile OpticalFlowCheck.java together
+with app/src/main/java/com/brainmouse/app/OpticalFlow.java and run its main.
+
+IPHONE (iOS 16+, Windows 10/11 computer with Bluetooth LE)
+
+The iPhone app is provided as a complete Xcode project and source, not an IPA.
+This Windows machine cannot build/sign an iPhone app. A Mac with Xcode and
+your Apple signing team is needed to install it on a physical iPhone.
+
+1. Open mobile/ios/BrainMouse.xcodeproj in Xcode on a Mac.
+2. Select the BrainMouse target and your signing team under Signing &
+   Capabilities. Change dev.brainmouse.ios to your own unique bundle ID if
+   required. Select a connected iPhone and Run. Xcode may ask you to enable
+   Developer Mode or trust your development certificate on the phone.
+3. Open BrainMouse on the iPhone; tap Enable Bluetooth and grant permission.
+4. On Windows, run the updated BrainMouse.exe. Open its receiver dashboard.
+5. Click Scan for iPhone. Keep the iPhone app open while scanning.
+6. Select the discovered phone. Enter the six-digit code SHOWN ON THE IPHONE
+   and click Connect Bluetooth. This is NOT the Wi-Fi code on the computer.
+7. Approve OS Bluetooth pairing on both devices. The encrypted PIN write
+   authorizes the computer, then the receiver subscribes to input events.
+
+iPhone uses a custom BLE service, not native Bluetooth HID. The Windows
+receiver must remain running. It receives 10-byte input notifications and
+uses the existing Windows cursor adapter. No Wi-Fi or cloud relay is used.
+
+The iPhone peripheral requires encryption for the PIN characteristic and
+notifications. It accepts one authorized central, rate-limits PIN guesses,
+expires unused PINs after 10 minutes, and sessions after 12 hours. Native OS
+pairing approval is performed by you; the app does not bypass it.
+
+The included build-and-test.sh builds for an iOS simulator and runs XCTest
+on a Mac. Simulator tests validate packet encoding and optical math; actual
+Bluetooth/camera behavior requires a real iPhone. The generated project has
+an app target, a unit-test target, and a shared BrainMouse scheme.
+
+CAMERA MODE IN BOTH NATIVE APPS
+
+Enable the surface camera and allow access. Keep the rear lens above a
+textured surface (often 5–15 cm, depending on focus). Hold Hold to move while
+sliding the phone. Release to reposition. Use rotation/flip controls to
+calibrate direction; the Light control is optional and camera-dependent.
+Native camera mode uses Camera2 on Android and AVFoundation on iOS, so no
+browser HTTPS certificate is needed. Frames remain on the phone.
+Tracking is experimental and needs physical-device accuracy testing.
+
+SAFETY AND TEST STATUS
+
+Leaving either native app releases held buttons and stops the camera.
+Android unregisters its HID profile. iPhone stops advertising/services.
+Disconnecting or heartbeat timeout releases the Windows receiver's buttons.
+Held buttons expire after two seconds without input. Full button snapshots
+help repair missed release events. BLE rejects malformed, duplicate, stale,
+or excessive packets; only one Wi-Fi/iPhone controller is accepted at a time.
+
+Verified here: Android APK compile/signature and lint (no errors), Java and
+JavaScript optical algorithms, Python protocol/transport tests using a fake
+BLE peer, actual Windows BLE scan, receiver browser controls, Swift syntax,
+Xcode project structure, and standalone Windows packaging.
+
+Not verified here: native app execution on phones, real Bluetooth pairing,
+phone camera accuracy/torch, iOS SDK compilation, iOS signing/installation.
+Do not treat syntax checks as an iOS build or the fake BLE peer as a radio test.
+
+SOURCE DOCUMENTATION
+
+Android Bluetooth HID:
+https://developer.android.com/reference/android/bluetooth/BluetoothHidDevice
+Apple custom BLE peripherals:
+https://developer.apple.com/documentation/corebluetooth/cbperipheralmanager
+Apple encryption permissions:
+https://developer.apple.com/documentation/corebluetooth/cbattributepermissions
+Windows BLE client:
+https://bleak.readthedocs.io/en/stable/backends/windows.html
+Apple device signing:
+https://help.apple.com/xcode/mac/current/en.lproj/dev5a825a1ca.html

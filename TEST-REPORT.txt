@@ -1,0 +1,51 @@
+BRAINMOUSE 0.2 — VERIFICATION
+28 November 2026
+
+PASSED
+
+- 22 Python automated tests: validation, pairing/expiry/rate limits,
+  button cleanup, pause, websocket control, BLE packet golden vectors,
+  sequence wrapping/replay rejection, full button snapshots, fake BLE
+  discovery/authentication/notifications, stale callbacks, timeouts,
+  controller arbitration, and local dashboard API access.
+- JavaScript optical tests: stationary and translated textures, low texture,
+  lost tracking, search boundaries, and axis calibration.
+- Native Java optical tests: known translations and low-texture rejection.
+- Android HID descriptor: report ID 1, 32 input bits, X/Y/wheel fields.
+- Android Gradle assembleDebug: installable debug-signed APK produced.
+- Android lintDebug: successful, 0 errors, 15 warnings (prototype strings,
+  portrait orientation, backup configuration, and custom view tooling).
+- Android APK Signature Scheme v2 verified with apksigner.
+- Windows BLE scan completed using the actual radio/backend. No BrainMouse
+  phone was present; this does not verify phone pairing or input over radio.
+- Browser dashboard: Bluetooth scan control, busy/empty-result feedback,
+  rendered layout, and no observed console errors/warnings.
+- iPhone: 7 Swift files parsed without syntax errors. Xcode app/unit-test
+  targets, Info.plist privacy keys, and shared scheme parsed and verified.
+- Standalone Windows EXE: served packaged assets/APK/QR, completed an actual
+  BLE scan, verified local HTTPS against its CA, paired over HTTPS, and
+  received four authenticated WSS events in dry-run mode.
+- Native Windows cursor movement was observed during the preceding adapter
+  check; the cursor position was restored and no OS clicks were sent.
+
+IMPORTANT LIMITS
+
+- No Android/iPhone app has been executed on a physical phone here.
+- Bluetooth pairing, connection recovery, native touch interaction, camera
+  accuracy/focus/torch, and host-specific HID compatibility need device tests.
+- iPhone source has NOT been compiled or type-checked with an iOS SDK.
+  Syntax/project checks are not equivalent to a successful Xcode build.
+- No signed IPA, TestFlight build, or App Store/Play Store publication exists.
+- The APK uses a development/debug signature; the Windows EXE is not
+  code-signed. This is a prototype package, not a commercial release.
+
+WHAT IS INCLUDED
+
+Android native HID mouse APK and Java/Gradle source (Android 9+), iPhone
+SwiftUI/CoreBluetooth/AVFoundation source and Xcode project (iOS 16+),
+Windows BLE central/receiver, existing Wi-Fi browser mode, native and web
+optical tracking, test sources, pairing/build instructions, and license notices.
+
+All temporary test servers and EXE smoke-test processes were stopped.
+Generated TLS certificates, private keys, debug keystores, browser sessions,
+build caches, and local SDK paths are excluded from the download archives.
